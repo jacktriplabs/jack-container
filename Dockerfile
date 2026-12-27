@@ -9,7 +9,7 @@
 
 # container image versions
 ARG FEDORA_VERSION=34
-ARG REDHAT_UBI_VERSION=10.1
+ARG REDHAT_UBI_VERSION=10.3
 
 # -------------
 # STAGE BUILDER

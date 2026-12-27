@@ -22,7 +22,7 @@ jobs:
             runs-on: ubuntu-24.04-arm
     env:
       JACK_VERSION: 1.9.22
-      REDHAT_UBI_VERSION: 10.1
+      REDHAT_UBI_VERSION: 10.3
       REGISTRY_IMAGE: jacktrip/jack
     steps:
       - name: Checkout
