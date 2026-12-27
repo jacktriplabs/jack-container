@@ -76,6 +76,11 @@ FROM docker.io/redhat/ubi10-init:${REDHAT_UBI_VERSION}
 
 ENV LD_LIBRARY_PATH=/usr/local/lib
 
+# remove the python HTTP libraries that scanners flag for CVEs, along with subscription-manager,
+# which is the only thing in the base image that uses them (UBI repositories work without it)
+RUN dnf remove -y --setopt=clean_requirements_on_remove=False python3-urllib3 python3-idna python3-requests \
+	&& dnf clean all
+
 # add JACK_PROMISCUOUS_SERVER to allow other users to access jackd - groups don't actually work so using the environment variable
 # see: http://manpages.ubuntu.com/manpages/bionic/man1/jackd.1.html
 RUN echo "JACK_PROMISCUOUS_SERVER=audio" >> /etc/environment \
